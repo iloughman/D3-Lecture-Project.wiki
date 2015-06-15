@@ -59,7 +59,7 @@ One we select elements from the DOM we can bind data to them using `selection.da
 
 This renders in our browswer as:
 
-![Selection Screenshot](ScreenShots/Screen Shot 2015-06-12 at 4.32.51 PM.png)
+![Selection Screenshot](https://github.com/iloughman/D3-Lecture-Project/blob/master/ScreenShots/Screen%20Shot%202015-06-12%20at%204.32.51%20PM.png)
 
 But wait, how did we select all `<div>` elements when there weren't any to begin with inside the body of our html. This is one of the nuances of d3 selections.
 
