@@ -105,7 +105,7 @@ Finally, to get our rectangles to actually appear we need to adjust some of thei
 
 Finally, this will render in our browser as:
 
-![Selection Screenshot](ScreenShots/Screen Shot 2015-06-11 at 5.37.10 PM.png)
+![Selection Screenshot](https://github.com/iloughman/D3-Lecture-Project/blob/master/ScreenShots/Screen%20Shot%202015-06-11%20at%205.37.10%20PM.png)
 
 All SVG shapes can be transformed using the transform attribute. Often, we group SVG shapes using the `<g>` container element. Let's see how this would alter the previous example:
 
@@ -168,7 +168,7 @@ There are many ways to use the scale function. Read more about them [here](https
 
 Most SVG elements are formed from an SVG `<path>` element. We will often manipulate the path element directly, using D3's path data generators. This allows for greater flexibility in our visualizations.
 
-A path can be thought of as a line drawn onto an SVG, where the line is constructred by connecting a sequence of points. The way points are connected can be linear or curved. Read more about that [here](http://www.w3.org/TR/SVG/paths.html).
+A path can be thought of as a line drawn onto an SVG, where the line is constructed by connecting a sequence of points. The way points are connected can be linear or curved. Read more about that [here](http://www.w3.org/TR/SVG/paths.html).
 
 The shape of a `<path>` is controlled primarily through its `d` attribute. 
 
@@ -182,7 +182,7 @@ The shape of a `<path>` is controlled primarily through its `d` attribute.
 
 When defined inside an `<svg>` this path will render as
 
-![Selection Screenshot](ScreenShots/Screen Shot 2015-03-17 at 8.01.35 AM.png)
+![Selection Screenshot](https://github.com/iloughman/D3-Lecture-Project/blob/master/ScreenShots/Screen%20Shot%202015-06-14%20at%206.08.27%20PM.png)
 
 Let's use this example to review the coordinate system of an SVG. The path begins at the coordinate (10,25), which is the upper left corner of the triange. It then moves linearlly to the bottom left corner, which corresponds to the coordinate (10,75). Next, the path moves to the right corner: the coordinate (60,75). Finally, the path moves (again, linearlly) to the point (10,25), where it began.
 
@@ -220,7 +220,7 @@ Let's go through an example that makes use of everything we've covered so far. W
 
 Were we to view `capacities.csv` in Excel, we would see
 
-![Selection Screenshot](ScreenShots/Screen Shot 2015-06-15 at 11.56.31 AM.png)
+![Selection Screenshot](https://github.com/iloughman/D3-Lecture-Project/blob/master/ScreenShots/Screen%20Shot%202015-06-15%20at%2011.56.31%20AM.png)
 
 A three letter code is used to represent each reservoir, and it's capacities over time appear below it. For simplicity, let's filter our data so that we only deal with one reservoir at a time.
 
