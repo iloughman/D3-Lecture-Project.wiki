@@ -1,10 +1,4 @@
 
-## Lecture 1
-
-**Intro**
-
-The goal of these talks is to..
-
 **Selections**
 
 d3 uses CSS3 to select elements from the DOM. Naturally, once you select an element, you want to use it in some way. d3 provides a variety of operators to set attributes, styles, properties, HTML, and text content on selections. It also provides a way to bind data to elements; this data is then available to the operators for data-driven transformations.
