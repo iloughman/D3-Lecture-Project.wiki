@@ -27,12 +27,9 @@ Let's consider the following code snipet.
 
 The script in the header gives us global access to the d3 object, which is what allows us to select DOM elements and manipulate them. Let's move line by line through the script tag in the html body.
 
-![Selection Screenshot](D3-Lecture-Project/ScreenShots/Screen Shot 2015-06-11 at 4.59.59 PM.png)
+![](https://github.com/iloughman/D3-Lecture-Project/blob/master/ScreenShots/Screen%20Shot%202015-06-11%20at%204.59.59%20PM.png)
 
 We first select all `<h1>` elements and assign them to the variable h1. We can now perform opereations on this `<h1>` element, namely setting the text and style.
-
-![](D3-Lecture-Project/ScreenShots/Screen Shot 2015-06-11 at 4.59.59 PM.png)
-
 
 *Selections in depth*
 
