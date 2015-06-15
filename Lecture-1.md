@@ -27,13 +27,9 @@ Let's consider the following code snipet.
 
 The script in the header gives us global access to the d3 object, which is what allows us to select DOM elements and manipulate them. Let's move line by line through the script tag in the html body.
 
-![](https://github.com/iloughman/D3-Lecture-Project/blob/master/ScreenShots/Screen%20Shot%202015-06-11%20at%204.59.59%20PM.png)
-
 We first select all `<h1>` elements and assign them to the variable h1. We can now perform opereations on this `<h1>` element, namely setting the text and style.
 
-*Selections in depth*
-
-There's a lot more going on with selections than meets the eye. We will focus on that after a discussion on data binding, which will help to illustrate the inner workings of d3 selections.
+![](https://github.com/iloughman/D3-Lecture-Project/blob/master/ScreenShots/Screen%20Shot%202015-06-11%20at%204.59.59%20PM.png)
 
 *Data Binding - A Toy Example*
 
@@ -57,28 +53,23 @@ One we select elements from the DOM we can bind data to them using `selection.da
 </body>
 ```
 
-This renders in our browswer as:
+This renders in the browser as:
 
 ![Selection Screenshot](https://github.com/iloughman/D3-Lecture-Project/blob/master/ScreenShots/Screen%20Shot%202015-06-12%20at%204.32.51%20PM.png)
 
-But wait, how did we select all `<div>` elements when there weren't any to begin with inside the body of our html. This is one of the nuances of d3 selections.
-
-Let's go through the code line by line...  
+But wait, how did we select all `<div>` elements when there weren't any to begin with inside the body of our html. This is one of the nuances of d3 selections. More on that to come. 
 
 *Rendering with an SVG*
 
-Ideally, we want to create data visulations using DOM elements that are versitile. SVG has a number of built in shapes that are flexible and easy to control, and will help enhance our visulations.
+Ideally, we want to create data visualizations using DOM elements that are versatile. SVG has a number of built in shapes that are flexible and easy to control, which will help enhance our visualizations.
 
 Lets begin by appending an `<svg>` element with minimal styling to the body of our html. 
 
-``` 		
-			var width = 400;
- 			var height = 150;
-
+``` 	
  			var svg = d3.select('body').append('svg')
  				.style('background','#ccc')
- 				.attr('width', width)
- 				.attr('height', height)
+ 				.attr('width', 400)
+ 				.attr('height', 150)
 ```
 
 Next we select all rectangles within the `<svg>` element and bind our data to these elements. Remember, even though no `<rect>` elements exist yet, we can still bind data to placeholder `<rect>` elements.
@@ -94,7 +85,7 @@ What this returns is a selection of placeholder rectangle elements. Since no rec
 				.data(dataArray)
 				.enter().append('rect')
 ```
-Finally, to get our rectangles to actually appear we need to adjust some of their attributes. We do this using the data bound to each element!
+Finally, to get our rectangles to actually appear we need to adjust some of their attributes. We do this using the data bound to each element. That these attribute methods have access to the bound data is one of the most powerful aspects of D3!
 
 ```
 			chart.attr('width', function(d){return d})
@@ -106,6 +97,8 @@ Finally, to get our rectangles to actually appear we need to adjust some of thei
 Finally, this will render in our browser as:
 
 ![Selection Screenshot](https://github.com/iloughman/D3-Lecture-Project/blob/master/ScreenShots/Screen%20Shot%202015-06-11%20at%205.37.10%20PM.png)
+
+*Grouping SVG Elements*
 
 All SVG shapes can be transformed using the transform attribute. Often, we group SVG shapes using the `<g>` container element. Let's see how this would alter the previous example:
 
@@ -153,7 +146,7 @@ Consider how our chart above changes if we are given a different array of data: 
   				.domain([0,d3.max(dataArray)])
   				.range([0,width])
 ``` 
-`d3.scale.linear()` returns a function that will linearlly map the specificed domain interval into the specified range interval. In this example we have provided a domain interval of `[0, d3.max(dataArray)]` and a range interval of `[0,width]`. The maximum value in our data will map to the width of the SVG, and all values between 0 and the maximum data value will scale accordingly (linearlly).
+`d3.scale.linear()` returns a function that will linearly map the domain interval into the range interval. In this example we have provided a domain interval of `[0, d3.max(dataArray)]` and a range interval of `[0,width]`. The maximum value in our data will map to the width of the SVG, and all values between 0 and the maximum data value will scale accordingly (linearly).
 
 Now we can apply this function to the bound data, which determines the size of each bar.
 
@@ -166,14 +159,14 @@ There are many ways to use the scale function. Read more about them [here](https
 
 **Paths**
 
-Most SVG elements are formed from an SVG `<path>` element. We will often manipulate the path element directly, using D3's path data generators. This allows for greater flexibility in our visualizations.
+Most SVG elements are formed from an SVG `<path>` element. We can manipulate the path element directly, using D3's path data generators. This allows for greater flexibility in our visualizations.
 
 A path can be thought of as a line drawn onto an SVG, where the line is constructed by connecting a sequence of points. The way points are connected can be linear or curved. Read more about that [here](http://www.w3.org/TR/SVG/paths.html).
 
 The shape of a `<path>` is controlled primarily through its `d` attribute. 
 
 ```
-<path d=" M 10 25
+              <path d=" M 10 25
 			L 10 75
 			L 60 75
 			L 10 25"
@@ -184,7 +177,7 @@ When defined inside an `<svg>` this path will render as
 
 ![Selection Screenshot](https://github.com/iloughman/D3-Lecture-Project/blob/master/ScreenShots/Screen%20Shot%202015-06-14%20at%206.08.27%20PM.png)
 
-Let's use this example to review the coordinate system of an SVG. The path begins at the coordinate (10,25), which is the upper left corner of the triange. It then moves linearlly to the bottom left corner, which corresponds to the coordinate (10,75). Next, the path moves to the right corner: the coordinate (60,75). Finally, the path moves (again, linearlly) to the point (10,25), where it began.
+Let's use this example to review the coordinate system of an SVG. The path begins at the coordinate (10,25), which is the upper left corner of the triangle. It then moves linearly to the bottom left corner, which corresponds to the coordinate (10,175). Next, the path moves to the right corner: the coordinate (100,175). Finally, the path moves (again, linearly) to the point (10,25), where it began.
 
 **Path Generation**
 
@@ -199,17 +192,17 @@ Let's see an example:
 					.interpolate('linear')
 ``` 
 
-`lineFunction` is both a function and an object. We can apply the function to an array of data or we can call methods on it to alter it's behavior. Notice that we call the methods `x` and `y` in order to specify how the line function will interpret data as coordinates. Typically, we will use the line generator when setting a path's `d` attribute. Assume we have defined a `<g>` element and bound data to it. Then
+`lineFunction` is both a function and an object. We can apply the function to an array of data or we can call methods on it to alter it's behavior. Notice that we call the methods `x` and `y` in order to specify how the line function will transform data into coordinates. Typically, we will use the line generator when setting a path's `d` attribute. Assume we have defined a `<g>` element and bound data to it. Then
 
 ```
 			g.append('path')
 				.attr('d', function(d) {return lineFunction(d)})
 ```
-will set the path's `d` attribute to the appropriate string corresponding to a linear interpolation of coordinates, which are derivded from the bound data.
+will set the path's `d` attribute to the appropriate string corresponding to a linear interpolation of coordinates, which are derived from the bound data.
 
 Before we go through a more detailed example involving the line generator, let's discuss how we can import more complicated data sets into our visualizations. 
 
-**Loading External Resources**
+**Loading Data**
 
 D3 loads data asynchronously through an XMLHttpRequest or XHR. When loading data in this way, logic that depends on the loaded data must be coded in a callback function. For the example below, we will make use of `d3.csv` to load a table of comma-separated values. A full discussion of D3's data loading can be found [here](https://github.com/mbostock/d3/wiki/Requests).
 
@@ -231,7 +224,7 @@ A three letter code is used to represent each reservoir, and it's capacities ove
 				// Create the plot using table data
 			})
 ```
-Rather than passing a callback function as the second argument to `d3.csv` we instead chain a row method onto the function, which allows us to filter the loaded data into a smaller object for each row. In this case, we decide we only want to see data for Alpine Lake, which has the code APN. After the row method, we call the get method, which contains our callback function, giving us access to the data.
+Rather than passing a callback function as the second argument to `d3.csv` we instead chain a row method onto the function, which allows us to filter the loaded data into a smaller object for each row. For simplicity, let's only look at data for Alpine Lake, which has the code APN. After the row method, we call the get method, which contains our callback function, giving us access to the data.
 
 Let's define a few things before we start working inside the callback function.
 
@@ -270,7 +263,7 @@ Let's define a few things before we start working inside the callback function.
 
 Note that we haven't defined the domains for our scale functions. We have to do this after we load the data. Also, consider the order of the array values in the range for the `yScale` function. Why is that?
 
-Now we can attach of data and draw the appropriate path, which will serve as the line plot for our data. Let's first do some simple adjustments.
+With the data attached, we can draw the appropriate path, which will serve as the line plot. Let's first make some simple adjustments.
 
 ```
 		d3.csv('capacities.csv')
@@ -307,7 +300,7 @@ Then we add the axes.
 Finally, we append our data and define the `d` attribute of the path element.
 
 ```
-		svg.append('path')
+		                svg.append('path')
 					.datum(table)
 					.attr('d', function(d) {return lineFunction(d)})
 					.attr('class', 'line')
