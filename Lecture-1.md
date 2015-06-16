@@ -166,7 +166,7 @@ A path can be thought of as a line drawn onto an SVG, where the line is construc
 The shape of a `<path>` is controlled primarily through its `d` attribute. 
 
 ```
-              <path d=" M 10 25
+        <path d=" M 10 25
 			L 10 75
 			L 60 75
 			L 10 25"
