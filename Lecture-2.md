@@ -164,7 +164,7 @@ In the previous example, the problem of displaying our map properly was solved b
 
 What happens if we decrease the size of our SVG? If we set the width to 500px and the height to 300px we get:
 
-![Selection Screenshot](ScreenShots/Screen Shot 2015-06-18 at 10.09.30 AM.png)
+![Selection Screenshot](https://github.com/iloughman/D3-Lecture-Project/blob/master/ScreenShots/Screen%20Shot%202015-06-18%20at%2010.09.30%20AM.png)
 
 The obvious fix for this is to enlarge the SVG, but instead, fit our map to the SVG by adjusting the projection.
 
@@ -176,7 +176,7 @@ The obvious fix for this is to enlarge the SVG, but instead, fit our map to the 
 ```
 By chaining the `scale` and `translate` methods onto our projection function, we can fit our map back into the bounds of the SVG. 
 
-![Selection Screenshot](ScreenShots/Screen Shot 2015-06-18 at 10.16.07 AM.png)
+![Selection Screenshot](https://github.com/iloughman/D3-Lecture-Project/blob/master/ScreenShots/Screen%20Shot%202015-06-18%20at%2010.16.07%20AM.png)
 
 Read more about how these functions interact with projection [here](https://github.com/mbostock/d3/wiki/Geo-Projections).
 
@@ -194,7 +194,7 @@ In this example we will load both data sets by nesting callback functions. We co
 
 In the code below, we load the attendance data second and follow the loading with a quick renaming of the properties of interest, mainly for convenience.
 
-We then do a bit of data scrubbing. Looping through the attendance data, we make sure that the attendence percentage is formatted as a decimal and also that the school district is a number rather than a string.
+We then do a bit of data scrubbing. Looping through the attendance data, we make sure that the attendance percentage is formatted as a decimal and also that the school district is a number rather than a string.
 
 Finally, again for convenience, we attach the attendance percentage to the properties of the school district feature in our map object.
 
@@ -263,7 +263,7 @@ Now we can create our map.
 		
 ```  
 
-![Selection Screenshot](ScreenShots/Screen Shot 2015-06-18 at 1.02.34 PM.png)
+![Selection Screenshot](https://github.com/iloughman/D3-Lecture-Project/blob/master/ScreenShots/Screen%20Shot%202015-06-18%20at%201.02.34%20PM.png)
 
 With no styling, our map looks a little strange, but don't worry, we're going to fix that. 
 
@@ -304,7 +304,7 @@ Finally, we chain an additional method onto the path definition, setting the cla
 
 This will render the map.
 
-![Selection Screenshot](ScreenShots/Screen Shot 2015-06-18 at 1.18.32 PM.png)
+![Selection Screenshot](https://github.com/iloughman/D3-Lecture-Project/blob/master/ScreenShots/Screen%20Shot%202015-06-18%20at%201.18.32%20PM.png)
 
 Great! Although you may be surprised to learn that the darker colors in this map represent higher attendance rates. Usually we associate darker colors with poorer performance in choropleth visualizations. We can fix this easily enough by reversing the order of our class assignments. Try it!
 
@@ -362,4 +362,4 @@ There are a few unfamiliar things going on here. First, the function `d3.mouse(c
 
 When we hover over a district, we now see the relevant data about that district (also, notice that we switched our color assignements around). 
 
-![Selection Screenshot](ScreenShots/Screen Shot 2015-06-18 at 4.03.40 PM.png)   
+![Selection Screenshot](https://github.com/iloughman/D3-Lecture-Project/blob/master/ScreenShots/Screen%20Shot%202015-06-18%20at%204.03.40%20PM.png)   
