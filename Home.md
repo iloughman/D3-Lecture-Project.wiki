@@ -3,3 +3,5 @@ Welcome to the D3-Lecture-Project wiki!
 ## Resources
 
 * [Lecture 1](/iloughman/D3-Lecture-Project/wiki/Lecture-1)
+
+* [Lecture 2](/iloughman/D3-Lecture-Project/wiki/Lecture-2)
