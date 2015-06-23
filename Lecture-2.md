@@ -138,7 +138,7 @@ path {
 
 We should now see the following map render in our browser. 
 
-![Selection Screenshot](ScreenShots/Screen Shot 2015-03-17 at 9.50.25 AM.png)
+![Selection Screenshot](https://github.com/iloughman/D3-Lecture-Project/blob/master/ScreenShots/Screen%20Shot%202015-03-17%20at%209.50.25%20AM.png)
 
 
 **Making Our Map Interactive**
