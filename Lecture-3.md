@@ -2,7 +2,7 @@
 # 
 **Intro**
 
-In this tutori# # al, we will provide an introduction to D3 transitions.
+In this tutorial, we will provide an introduction to D3 transitions.
 
 **The Transition Life Cycle**
 
