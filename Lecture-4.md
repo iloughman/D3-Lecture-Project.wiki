@@ -93,7 +93,7 @@ link: function(scope,elem,attr){
 			    
 	}
 ```
-A thorough explanation of how we arrive at this bar chart is available [here].
+A thorough explanation of how we arrive at this bar chart is available [here]().
 
 Returning to `index.html`, we can now use our bar chart directive.
 
@@ -104,7 +104,7 @@ Returning to `index.html`, we can now use our bar chart directive.
 ```
 Try it! You should see the following chart when you start up `index.html`.
 
-![ScreenShot](/Users/ivanloughman-pawelko/Desktop/Screen Shot 2015-07-08 at 4.58.18 PM.png)
+![ScreenShot](https://github.com/iloughman/D3-Lecture-Project/blob/master/ScreenShots/Screen%20Shot%202015-07-08%20at%204.58.18%20PM.png)
 
 Hopefully this felt pretty simple and unsatisfying. The beauty of Angular is its two-way data binding. By hard-coding data into the directive, we aren't taking advantage of this functionality. Let's adjust a few things so that we can have a user input data.
 
