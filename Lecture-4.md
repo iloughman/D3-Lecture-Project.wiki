@@ -93,7 +93,7 @@ link: function(scope,elem,attr){
 			    
 	}
 ```
-A thorough explanation of how we arrive at this bar chart is available [here]().
+A thorough explanation of how we arrive at this bar chart is available [here](https://github.com/iloughman/D3-Lecture-Project/wiki/Lecture-3).
 
 Returning to `index.html`, we can now use our bar chart directive.
 
